@@ -1,6 +1,6 @@
 #define NULL 0;
+#include "gdt.h"
 #include "types.h"
-
 // 这里是自己实现的printf函数,这是一个及其精简的版本
 // 其原理是将字符复制到显示器地址,这个地址是0xb8000
 // 从0xb8001处开始，字符以两个字节的空间被复制并显现在显示器上，低位字节存储字符，高位字节存储颜色
@@ -32,6 +32,8 @@ extern "C" void callConstructors() {
 extern "C" void kernelMain(const void *multiboot_strtucture,
                            uint32_t /*multiboot_magic*/) {
   printf("Hello World!");
+
+  GlobalDescriptorTable gdt;
 
   while (1) // 内核不能退出
     ;
