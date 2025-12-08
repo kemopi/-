@@ -1,6 +1,6 @@
-#include "types.h"
 #ifndef __GDT_H
 #define __GDT_H
+#include "types.h"
 
 class GlobalDescriptorTable {
 public:
@@ -25,9 +25,9 @@ public:
     uint32_t Base();
     uint32_t Limit();
 
-  } __attribute__((
-      packed)); // 使用gcc的__attribute__特性 packed
-                // 告诉编译器按实际占用字节数字进行对齐,不进行优化,这保证的结构体按预期排列gdt表,以满足x86格式.我们需要手动访问内存，因而要严格按照规定的顺序定义变量
+  } __attribute__((packed));
+  // 使用gcc的__attribute__特性 packed
+  // 告诉编译器按实际占用字节数字进行对齐,不进行优化,这保证的结构体按预期排列gdt表,以满足x86格式.我们需要手动访问内存，因而要严格按照规定的顺序定义变量
   SegmentDescriptor nullSegmentSelector;   // 空段
   SegmentDescriptor unusedSegmentSelector; // 未使用段
   SegmentDescriptor codeSegmentSelector;   // 代码段

@@ -9,9 +9,10 @@ GlobalDescriptorTable::GlobalDescriptorTable()
                           0x92) // 数据段段大小为64M type=0x92= 1001 0010
 {
   uint32_t i[2];
-  i[0] = (uint32_t)(uint64_t)this;            // i[0]存放GDT的首地址
-  i[1] = sizeof(GlobalDescriptorTable) << 16; // i[i]的高16位存放GDT的大小
-  asm volatile("lgdt (%0)" : : "p"(((uint8_t *)i) + 2)); // 将
+  i[1] = (uint32_t)(uint64_t)this;            // i[1]存放GDT的首地址
+  i[0] = sizeof(GlobalDescriptorTable) << 16; // i[0]的高16位存放GDT的大小
+  asm volatile("lgdt (%0)" : : "p"(((uint8_t *)i) + 2));
+  // 以GDT的大小和GDT的首地址的低16位作为GDT的地址
   // 这里asm表示其后括号内的为内嵌汇编代码,volatile告诉编译器不要优化代码，而是直接保留源代码
   // 插入一行汇编指令告诉cpu使用该gpt表
   // lgdt指令将gdt的入口装入寄存器GDTR
@@ -38,7 +39,7 @@ GlobalDescriptorTable::SegmentDescriptor::SegmentDescriptor(uint32_t base,
   // 获取描述符首地址
   uint8_t *target = (uint8_t *)this;
   // 如果段的字节数字小于这个值，则最小单位是字节，否则为页
-  if (limit < 1048576) {
+  if (limit <= 65536) {
     // 设置flags_limit_hi字段
     // 最小单位为字节 G=0
     target[6] = 0x40;
@@ -60,7 +61,6 @@ GlobalDescriptorTable::SegmentDescriptor::SegmentDescriptor(uint32_t base,
 
   target[0] = limit & 0xFF;        // 取低8位(第一个字节) limit_io的低8位
   target[1] = (limit >> 8) & 0xFF; // 取9～16位(第二个字节) limit_io的高8位
-                                   //
   target[6] |= (limit >> 16) &
                0xF; // 取limit的第17~20位(半字节) 设置flags_limit_hi中limit部分
 
