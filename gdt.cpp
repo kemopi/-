@@ -75,7 +75,7 @@ GlobalDescriptorTable::SegmentDescriptor::SegmentDescriptor(uint32_t base,
 uint32_t GlobalDescriptorTable::SegmentDescriptor::Base() {
   // 获取当前对象的首地址
   uint8_t *target = (uint8_t *)this;
-  // 从最高位开始获取，并进行左移
+  // 从最高位开始获取，并进行左移,获得整个base
   uint32_t result = target[7];
   result = (result << 8) + target[4];
   result = (result << 8) + target[3];
@@ -84,6 +84,7 @@ uint32_t GlobalDescriptorTable::SegmentDescriptor::Base() {
 }
 
 uint32_t GlobalDescriptorTable::SegmentDescriptor::Limit() {
+  // 这里原理与上面相同，返回的是Limit
   uint8_t *target = (uint8_t *)this;
   uint32_t result = target[6] & 0xF;
   result = (result << 8) + target[1];

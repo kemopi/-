@@ -3,9 +3,27 @@
 #include "gdt.h"
 #include "port.h"
 #include "types.h"
+
+class InterruptManager;
+
+class InterruptHandler {
+protected:
+  uint8_t interruptNumber;
+  InterruptManager *interruptManager; // 链表
+
+  InterruptHandler(uint8_t interruptNumber, InterruptManager *interruptManager);
+  ~InterruptHandler();
+
+public:
+  uint32_t HandleInterrupt(int32_t esp);
+};
+
 class InterruptManager {
+  friend class InterruptHandler;
+
 protected:
   static InterruptManager *ActiveInterruptManager;
+  InterruptHandler *handlers[256]; // 256个节点的链表
 
   struct GateDescriptor {
     uint16_t handlerAddressLowBits;

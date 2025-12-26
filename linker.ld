@@ -6,6 +6,7 @@ SECTIONS
 {
   . = 0x0100000;
 
+  /*多引导项头*/
   .text :
   {
     *(.multiboot)

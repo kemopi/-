@@ -18,13 +18,13 @@ loader:
     mov  $kernel_stack, %esp   #初始化栈指针为内核栈的地址  该操作系统是32位的，故使用32位寄存器
     call callConstructors      #调用callConstructors函数初始化全局变量
                                #将%eax和%ebx压入栈中，其将作为kernelMain函数的参数
-    push %eax                  #第一个参数 bootloader的地址     
+    push %eax                  #第一个参数 bootloader的地址
     push %ebx                  #第二个参数 magic number 0x1badb002
     call kernelMain            #调用内核
 
 #以上是内核引导部分
 
-_stop:          #这是一个保护区，当$esp下降到该区块时会进入死循环，防止内核代码被push操作覆盖
+_stop:          #这是一个保护区，当%esp下降到该区块时会进入死循环，防止内核代码被push操作覆盖
     cli         #禁用中断
     hlt         #hlt指令暂停程序
     jmp _stop   #跳转到_stop

@@ -27,7 +27,7 @@ HandleInterruptRequest 0x01
 
 int_bottom:
 
-  pusha 
+  pusha                    #将段压入段寄存器
   pushl %ds 
   pushl %es
   pushl %fs
