@@ -10,16 +10,16 @@
     .long CHECKSUM
 
 .section .text
-.extern kernelMain              #拓展kernelMain 以便调用 | 链接器
+.extern kernelMain              #拓展kernelMain 以调用 | 链接器
 .extern callConstructors        #拓展callConstructors
 .global loader                  #.global 使loader函数对外部可见
 
 loader:
     mov  $kernel_stack, %esp   #初始化栈指针为内核栈的地址  该操作系统是32位的，故使用32位寄存器
     call callConstructors      #调用callConstructors函数初始化全局变量
-                               #将%eax和%ebx压入栈中，其将作为kernelMain函数的参数
-    push %eax                  #第一个参数 bootloader的地址
-    push %ebx                  #第二个参数 magic number 0x1badb002
+                               #将%eax和%ebx压入栈中，其将作为kernelMain函数的参数 grub将其值分别更新为magic和multiboot地址
+    push %eax                  #第二个参数 magic number 0x1badb002
+    push %ebx                  #第一个参数 multiboot地址
     call kernelMain            #调用内核
 
 #以上是内核引导部分

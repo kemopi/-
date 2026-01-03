@@ -66,13 +66,39 @@ extern "C" void callConstructors() {
 
 extern "C" void kernelMain(const void *multiboot_strtucture,
                            uint32_t /*multiboot_magic*/) {
-  printf("Hello World!Hello Hello Hello Hello good goood gggggggggg!\n");
 
-  GlobalDescriptorTable gdt;         // 创建gdt表并将寄存器GDTR更新为其地址
-  InterruptManager interrupts(&gdt); // 创建interrupt
+  printf(" |_|  _  | |  _         .%*++             ***++      \n");
+  printf(" | | (/_ | | (_)       %%%*++            %%##*++.    \n");
+  printf("                      %%%%*+:            %%%#*+++    \n");
+  printf("                     %%%%##*            +%%%%#+++    \n");
+  printf("                     %%%%%##=#%%%%####  #%%%%#++#    \n");
+  printf(".                    %%%#%%%%%%%%%%%%%###%%###++#    \n");
+  printf(".                    ##    %%%%%%%%  -%%####*+**     \n");
+  printf(" .                   %     %%%%%%      .####***+     \n");
+  printf(" .                  %     -%%%%%        ***++##      \n");
+  printf("  .                #+    .%%%%%.        *++++*       \n");
+  printf("  .               %%.    %%%%%%         +++++*#      \n");
+  printf("  .               %%.    %%%%%%         +++++*#      \n");
+  printf("   .             -%#....%#####%        +++====+      \n");
+  printf("   .             .%#************     -++++=====*     \n");
+  printf("    .             %*+++++++++++++++++++========*     \n");
+  printf("    .              %++====++++++++++===========+     \n");
+  printf("     .              %*+======+==================     \n");
+  printf("     .               %**+====================---     \n");
+  printf("     ..              %%+==================------     \n");
+  printf("      .             ####+===============--------     \n");
+  printf("      .            ******==---------------------     \n");
+  printf("       .          =****+++------------------:-:-     \n");
+  printf("                 -+++++++===---------::-::::::-.     \n");
+  printf("                :===+=+=====---:::::::::::::::-      \n");
+  printf("               -=============---:::::::::::::-:        ");
 
-  KeyboardDriver keyboard(&interrupts);
-  interrupts.Activate(); // 激活interrupt
+  GlobalDescriptorTable gdt; // 创建gdt表并将寄存器GDTR更新为其地址
+
+  // 以下部分在展示中均未提及
+  // InterruptManager interrupts(&gdt); // 创建interrupt
+  // KeyboardDriver keyboard(&interrupts);
+  // interrupts.Activate(); // 激活interrupt
 
   while (1) // 内核不能退出
     ;

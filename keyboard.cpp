@@ -22,6 +22,6 @@ uint32_t KeyboardDriver::HandleInterrupt(uint32_t esp) {
   char *hex = "0123456789ABCDEF";
   foo[11] = hex[(key >> 4) & 0x0F]; // 获得key的高位
   foo[12] = hex[key & 0x0F];        //        获得key的低位
-  printf(foo); // 这样就能简单地将interruptNmuber的值打印出来
+  // printf(foo); // 这样就能简单地将interruptNmuber的值打印出来
   return esp;
 }

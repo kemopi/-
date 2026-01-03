@@ -110,7 +110,7 @@ uint32_t InterruptManager::DoHandleInterrupt(uint8_t interruptNumber,
     char *hex = "0123456789ABCDEF";
     foo[22] = hex[(interruptNumber >> 4) & 0x0F]; // 获得interruptNumber的高位
     foo[23] = hex[interruptNumber & 0x0F]; //        获得interruptNumber的低位
-    printf(foo); // 这样就能简单地将interruptNmuber的值打印出来
+    // printf(foo); // 这样就能简单地将interruptNmuber的值打印出来
   }
 
   if (0x20 <= interruptNumber && interruptNumber < 0x30) {
